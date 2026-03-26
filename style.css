@@ -1,0 +1,487 @@
+:root {
+    --uc-blue: #003366;
+    --ccs-purple: #5c2c90;
+    --ccs-gold: #c5a059;
+}
+
+body {
+    background: #f0f2f5;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* ── Navbar ── */
+.navbar-uc {
+    background: var(--uc-blue);
+    padding: 12px 0;
+    width: 100%;
+}
+
+.navbar-brand-text {
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-link-uc {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.nav-link-uc:hover {
+    color: white;
+    background: rgba(255,255,255,0.1);
+}
+
+.nav-link-register {
+    color: rgba(255,255,255,0.85);
+}
+
+/* ── Container ── */
+.login-container {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    max-width: 900px;
+    width: 95%;
+    display: flex;
+    margin: auto;
+    margin-top: 60px;
+    margin-bottom: 60px;
+}
+
+/* ── Left: Branding ── */
+.branding-side {
+    background: linear-gradient(155deg, var(--uc-blue) 0%, var(--ccs-purple) 100%);
+    padding: 48px 40px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 45%;
+    text-align: center;
+}
+
+/* Logos side by side */
+.logo-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.uni-logo {
+    width: 90px;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.25));
+}
+
+/* Vertical gold divider between logos */
+.logo-divider {
+    width: 1.5px;
+    height: 70px;
+    background: linear-gradient(to bottom, transparent, var(--ccs-gold), transparent);
+    opacity: 0.7;
+}
+
+/* CCS logo — mix-blend-mode: lighten removes white on dark backgrounds without fading colors */
+.dept-logo {
+    width: 90px;
+    mix-blend-mode: lighten;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.25));
+}
+
+.tagline {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--ccs-gold);
+    opacity: 0.85;
+    text-transform: uppercase;
+}
+
+/* ── Right: Form ── */
+.form-side {
+    padding: 40px 48px;
+    width: 55%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-y: auto;
+    max-height: 90vh;
+}
+
+.form-side h2 {
+    color: var(--uc-blue);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.link-purple {
+    color: var(--ccs-purple);
+}
+
+.link-purple:hover {
+    color: var(--ccs-gold);
+}
+
+/* ── Button ── */
+.btn-primary-uc {
+    background: var(--uc-blue);
+    border: none;
+    padding: 12px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn-primary-uc:hover {
+    background: var(--ccs-purple);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(92,44,144,0.3);
+}
+
+/* ── Inputs ── */
+.form-control {
+    border-radius: 8px;
+    padding: 12px;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    transition: 0.2s;
+}
+
+.form-control:focus {
+    background: white;
+    border-color: var(--ccs-gold);
+    box-shadow: 0 0 0 0.25rem rgba(197, 160, 89, 0.15);
+}
+
+/* ── Password toggle ── */
+.input-group .form-control {
+    border-right: none;
+}
+
+.input-group .btn-outline-secondary {
+    border-color: #e9ecef;
+    background: #f8f9fa;
+    color: #6c757d;
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+}
+
+.input-group .btn-outline-secondary:hover {
+    background: #e9ecef;
+    color: #333;
+}
+
+.input-group .form-control:focus {
+    border-right: none;
+    box-shadow: none;
+}
+
+.input-group:focus-within .btn-outline-secondary {
+    border-color: var(--ccs-gold);
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+    .login-container { flex-direction: column; }
+    .branding-side, .form-side { width: 100%; padding: 36px 28px; }
+}
+
+/* ── Page wrapper (for inner pages) ── */
+.page-wrapper {
+    width: 100%;
+    padding: 40px 20px 60px;
+}
+
+/* ── Profile card ── */
+.profile-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    padding: 40px;
+}
+
+.profile-card h2 {
+    color: var(--uc-blue);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+/* ── Readonly input ── */
+.readonly-input {
+    background-color: #f0f2f5 !important;
+    color: #8a8f99 !important;
+    cursor: not-allowed;
+}
+
+/* ── Active nav link ── */
+.nav-link-uc.active {
+    background: rgba(255,255,255,0.15);
+    color: white;
+}
+
+/* ── Logout link ── */
+.nav-link-logout {
+    color: var(--ccs-gold) !important;
+}
+
+.nav-link-logout:hover {
+    color: white !important;
+    background: rgba(197,160,89,0.2);
+}
+/* ── Page wrapper (for non-login pages) ── */
+.page-wrapper {
+    width: 100%;
+    padding: 40px 20px 60px;
+}
+
+/* ── Profile / inner card ── */
+.profile-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    border: 1px solid #e9ecef;
+    padding: 40px;
+}
+
+.profile-card h2 {
+    color: var(--uc-blue);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.profile-card .section-divider {
+    border: none;
+    border-top: 1.5px solid #e9ecef;
+    margin: 24px 0;
+}
+
+/* ── Readonly input ── */
+.readonly-input {
+    background-color: #f0f2f5 !important;
+    color: #8a8f99 !important;
+    cursor: not-allowed;
+}
+
+/* ── Active nav link ── */
+.nav-link-uc.active {
+    background: rgba(255,255,255,0.15);
+    color: white;
+}
+
+/* ── Logout link ── */
+.nav-link-logout {
+    color: var(--ccs-gold) !important;
+}
+
+.nav-link-logout:hover {
+    color: white !important;
+    background: rgba(197,160,89,0.2);
+}
+
+/* ── Student Info Card ── */
+.student-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    border: 1px solid #e9ecef;
+    overflow: hidden;
+}
+
+.student-card-header {
+    background: var(--uc-blue);
+    color: white;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 14px;
+    letter-spacing: 0.02em;
+}
+
+.student-card-body {
+    padding: 24px 20px;
+}
+
+.student-avatar-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.student-avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: #f0f2f5;
+    border: 2px dashed #ced4da;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.student-info-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.student-info-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f2f5;
+    font-size: 0.88rem;
+    color: #444;
+}
+
+.student-info-list li:last-child {
+    border-bottom: none;
+}
+
+.info-icon {
+    font-size: 1rem;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* ── Profile picture ── */
+.profile-pic-preview {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px dashed #ced4da;
+    background: #f0f2f5;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    display: block;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.btn-outline-uc {
+    border: 1.5px solid var(--uc-blue);
+    color: var(--uc-blue);
+    font-size: 0.82rem;
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 5px 16px;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.btn-outline-uc:hover {
+    background: var(--uc-blue);
+    color: white;
+}
+
+/* ── Admin Card ── */
+.admin-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    border: 1px solid #e9ecef;
+    overflow: hidden;
+    height: 100%;
+}
+
+.admin-card-header {
+    background: var(--uc-blue);
+    color: white;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 14px 20px;
+    letter-spacing: 0.02em;
+}
+
+.admin-card-body {
+    padding: 24px;
+    min-height: 200px;
+}
+
+/* ── Modals ── */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-box {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 440px;
+    overflow: hidden;
+}
+
+.modal-box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--uc-blue);
+    border-bottom: 1px solid #e9ecef;
+}
+
+.modal-close {
+    background: none;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 26px;
+    height: 26px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    color: #666;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    background: #f0f2f5;
+}
+
+.modal-box-body {
+    padding: 24px;
+}
+
+.modal-field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.modal-field label {
+    min-width: 130px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #444;
+    text-align: right;
+}
+
+.modal-field .form-control {
+    flex: 1;
+}
