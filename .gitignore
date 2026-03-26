@@ -1,0 +1,17 @@
+# Ignore OS generated files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Ignore XAMPP/PHP specific temp files
+*.log
+*.tmp
+sess_*
+
+# Ignore your uploads folder (optional, but recommended for clean code)
+# This keeps the folder structure but ignores the actual images
+uploads/profiles/*
+!uploads/profiles/.gitkeep
+
+# Ignore sensitive database configs (if you put passwords in here later)
+# config.php
